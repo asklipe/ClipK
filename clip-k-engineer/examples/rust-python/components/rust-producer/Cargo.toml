@@ -1,8 +1,0 @@
-[package]
-name = "clipk-rust-producer"
-version = "0.1.0"
-edition = "2021"
-
-[[bin]]
-name = "producer"
-path = "src/main.rs"
