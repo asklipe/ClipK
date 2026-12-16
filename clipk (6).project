@@ -1,0 +1,20 @@
+clipk 1
+project python-pipeline
+
+component produce
+  language python
+  input none
+  output integer
+  source produce.py
+  command python produce.py
+end
+
+component validate
+  language python
+  input integer
+  output report
+  source validate.py
+  command python validate.py
+end
+
+connect produce.result -> validate.value

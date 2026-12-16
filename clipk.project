@@ -1,0 +1,20 @@
+clipk 1
+project typed-json-contracts
+component produce
+  language python
+  input none
+  output packet
+  source components/produce.py
+  command python components/produce.py
+  output-schema schemas/packet.json
+end
+component summarize
+  language python
+  input packet
+  output report
+  source components/summarize.py
+  command python components/summarize.py
+  input-schema schemas/packet.json
+  output-schema schemas/report.json
+end
+connect produce.result -> summarize.value
